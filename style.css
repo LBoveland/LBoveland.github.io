@@ -1,0 +1,144 @@
+/* Leon Boveland — personal site. Plain CSS, no build step.
+   Blue top (EUI blue, as in the slides) with white text; white content below.
+   Wide frame on large screens; everything stacks into one column on phones. */
+
+:root {
+  --eui: #003c71;           /* RGB(0, 60, 113)  — \definecolor{eui} in the slides */
+  --eui-light: #dce6f2;     /* RGB(220, 230, 242) — euilight */
+  --eui-accent: #0078b4;    /* RGB(0, 120, 180) — euiaccent */
+  --text: #16202a;
+  --muted: #5c6670;
+  --line: #dfe4ea;
+  --white: #ffffff;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--white);
+}
+
+/* wide frame: up to 1440px, with side margins that grow with the screen */
+.wrap { max-width: 1440px; margin: 0 auto; padding: 0 clamp(1.25rem, 5vw, 5rem); }
+
+a { color: var(--eui); }
+a:hover { color: var(--eui-accent); }
+
+/* ===================== BLUE TOP ===================== */
+.top { background: var(--eui); color: var(--white); }
+.top a { color: var(--white); text-decoration: none; }
+
+.site-header {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 4.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+}
+.brand { font-weight: 800; font-size: 1.25rem; letter-spacing: -0.02em; }
+nav a { margin-left: 2.25rem; font-weight: 600; font-size: 0.95rem; }
+nav a:hover { opacity: 0.75; }
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+  padding-top: clamp(2.5rem, 6vw, 4.5rem);
+  padding-bottom: clamp(3rem, 7vw, 6rem);
+}
+h1 {
+  font-size: clamp(3rem, 7vw, 6.25rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+  margin: 0 0 1.75rem;
+}
+.role { font-size: 1.3rem; font-weight: 600; line-height: 1.35; margin: 0 0 1.25rem; }
+.tagline { font-size: 1.15rem; max-width: 30rem; opacity: 0.88; margin: 0 0 2rem; }
+
+.buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0; }
+.btn {
+  display: inline-block; padding: 0.7rem 1.1rem;
+  font-weight: 700; font-size: 0.95rem;
+  border: 1.5px solid var(--white);
+}
+.top .btn-solid { background: var(--white); color: var(--eui); }
+.top .btn-solid:hover { background: var(--eui-light); border-color: var(--eui-light); }
+.top .btn-outline:hover { background: rgba(255, 255, 255, 0.12); }
+
+.portrait {
+  width: 100%; aspect-ratio: 1 / 1; object-fit: cover;
+  display: block;
+}
+
+/* ===================== WHITE CONTENT ===================== */
+main { padding-top: 1rem; padding-bottom: 3rem; }
+
+/* each section: heading on the left, content on the right (wide screens) */
+.block {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding: 3.5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.block:last-child { border-bottom: none; }
+
+h2 {
+  font-size: 1.9rem; font-weight: 800; letter-spacing: -0.03em;
+  color: var(--eui); margin: 0; line-height: 1.15;
+}
+h3 {
+  font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--muted); margin: 0.35rem 0 1rem;
+}
+.block-body { max-width: 52rem; }
+.block-body > p { margin: 0 0 1rem; }
+.block-body > p:first-child { margin-top: 0.25rem; }
+.muted { color: var(--muted); }
+
+/* papers */
+.paper-title { font-weight: 700; font-size: 1.2rem; margin: 0; }
+.paper-meta { color: var(--muted); margin: 0.15rem 0 0.6rem; }
+details { margin: 0.4rem 0 0.75rem; }
+summary { cursor: pointer; color: var(--eui); font-weight: 600; width: fit-content; }
+summary:hover { color: var(--eui-accent); }
+details p {
+  margin: 0.75rem 0 0; padding: 1.1rem 1.3rem;
+  background: var(--eui-light); font-size: 0.97rem;
+}
+.presented { font-size: 0.95rem; color: var(--muted); margin: 0.5rem 0 0; }
+.presented span { font-weight: 700; color: var(--text); }
+
+/* lists */
+ul.plain { list-style: none; padding: 0; margin: 0; }
+ul.plain li {
+  display: flex; justify-content: space-between; gap: 1.5rem;
+  padding: 0.6rem 0; border-bottom: 1px solid var(--line);
+}
+ul.plain li:first-child { border-top: 1px solid var(--line); }
+.date { color: var(--muted); white-space: nowrap; }
+
+.contact a { font-weight: 600; font-size: 1.15rem; }
+
+/* footer */
+.site-footer { background: var(--eui); color: rgba(255, 255, 255, 0.8); font-size: 0.85rem; padding: 1.5rem 0; }
+
+/* ===================== TABLETS AND PHONES ===================== */
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; }
+  .portrait { max-width: 420px; order: -1; }      /* photo above the name on phones */
+  .block { grid-template-columns: 1fr; gap: 1rem; padding: 2.5rem 0; }
+}
+@media (max-width: 560px) {
+  body { font-size: 17px; }
+  nav a { margin-left: 1.1rem; font-size: 0.9rem; }
+  ul.plain li { flex-direction: column; gap: 0; }
+}
